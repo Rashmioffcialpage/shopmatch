@@ -1,0 +1,11 @@
+.venv/
+.venv-check/
+.git/
+__pycache__/
+.pytest_cache/
+data/
+models/
+reports/
+screenshots/
+.env
+.env.*

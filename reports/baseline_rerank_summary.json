@@ -1,0 +1,42 @@
+{
+  "model": "training_positive_user_popularity",
+  "evaluation_split": "rerank",
+  "training_end": "2017-01-05T00:00:00+00:00",
+  "evaluation_start": "2017-01-06T00:00:00+00:00",
+  "evaluation_end": "2017-06-21T00:00:00+00:00",
+  "task": "Recommend items not reviewed before training cutoff",
+  "relevance": "Rating >= 4; unique user-item targets",
+  "catalog_policy": "Only items observed in training",
+  "history_policy": "Frozen at training cutoff",
+  "unavailable_targets": "Retained in metric denominators; count as misses",
+  "averaging": "Macro average across eligible users",
+  "users_without_positive_feedback": 10091,
+  "catalog_items": 10919,
+  "skipped_repeat_only_users": 50,
+  "overall": {
+    "users": 35203,
+    "recall_at_50": 0.11404510302828627,
+    "ndcg_at_10": 0.01261478647399195,
+    "relevant_items": 41221,
+    "relevant_items_in_catalog": 40231,
+    "catalog_recall_ceiling_macro": 0.9773336761452893
+  },
+  "warm_users": {
+    "users": 4358,
+    "recall_at_50": 0.0689042046373391,
+    "ndcg_at_10": 0.007022346073329311,
+    "relevant_items": 6108,
+    "relevant_items_in_catalog": 5811,
+    "catalog_recall_ceiling_macro": 0.9591665985000581
+  },
+  "cold_users": {
+    "users": 30845,
+    "recall_at_50": 0.12042292877598437,
+    "ndcg_at_10": 0.013404926051430358,
+    "relevant_items": 35113,
+    "relevant_items_in_catalog": 34420,
+    "catalog_recall_ceiling_macro": 0.9799004495081656
+  },
+  "validation_evaluated": false,
+  "test_evaluated": false
+}

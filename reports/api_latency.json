@@ -1,0 +1,21 @@
+{
+  "environment": "Local Docker container",
+  "concurrency": 1,
+  "requests_per_cohort": 100,
+  "top_k": 10,
+  "includes": "HTTP round trip, retrieval, and reranking",
+  "results": {
+    "cold_user": {
+      "requests": 100,
+      "median_ms": 1.900562499940861,
+      "p95_ms": 2.605712501826929,
+      "maximum_ms": 6.80745899444446
+    },
+    "warm_users": {
+      "requests": 100,
+      "median_ms": 3.756187499675434,
+      "p95_ms": 5.040616357291583,
+      "maximum_ms": 5.868374995770864
+    }
+  }
+}

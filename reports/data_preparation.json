@@ -1,0 +1,59 @@
+{
+  "source_rows": 574628,
+  "exact_duplicates_removed": 36546,
+  "retained_rows": 538082,
+  "metadata_rows": 12299,
+  "unique_metadata_products": 12111,
+  "duplicate_metadata_rows": 188,
+  "conflicting_metadata_rows": 0,
+  "metadata_deduplication": "Keep first record per item ID",
+  "interaction_products_missing_metadata": 9,
+  "positive_feedback_rule": "Rating >= 4",
+  "split_rule": "Global chronological 70/10/10/10; whole UTC days",
+  "splits": {
+    "train": {
+      "rows": 376966,
+      "users": 294245,
+      "items": 10919,
+      "positive_rows": 302408,
+      "start": "2004-01-28T00:00:00+00:00",
+      "end": "2017-01-05T00:00:00+00:00",
+      "rows_with_users_unseen_in_earlier_splits": 376966,
+      "rows_with_items_unseen_in_earlier_splits": 376966
+    },
+    "rerank": {
+      "rows": 53631,
+      "users": 45344,
+      "items": 6486,
+      "positive_rows": 41337,
+      "start": "2017-01-06T00:00:00+00:00",
+      "end": "2017-06-21T00:00:00+00:00",
+      "rows_with_users_unseen_in_earlier_splits": 45787,
+      "rows_with_items_unseen_in_earlier_splits": 1294
+    },
+    "validation": {
+      "rows": 53902,
+      "users": 45643,
+      "items": 6263,
+      "positive_rows": 40486,
+      "start": "2017-06-22T00:00:00+00:00",
+      "end": "2018-01-09T00:00:00+00:00",
+      "rows_with_users_unseen_in_earlier_splits": 46205,
+      "rows_with_items_unseen_in_earlier_splits": 988
+    },
+    "test": {
+      "rows": 53583,
+      "users": 46790,
+      "items": 6100,
+      "positive_rows": 38875,
+      "start": "2018-01-10T00:00:00+00:00",
+      "end": "2018-09-29T00:00:00+00:00",
+      "rows_with_users_unseen_in_earlier_splits": 46630,
+      "rows_with_items_unseen_in_earlier_splits": 757
+    }
+  },
+  "source_sha256": {
+    "Luxury_Beauty.csv": "5e1ab08a0147412d6a15ab4b8259df7fbc1fe09c747ba5c46486081ee4d68d24",
+    "meta_Luxury_Beauty.json.gz": "8890dd1fc3e5b476612662f10881d1dfdbe2a43ac726e5cd115ba05a486a34d5"
+  }
+}

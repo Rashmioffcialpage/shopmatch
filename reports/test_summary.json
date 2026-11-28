@@ -1,0 +1,69 @@
+{
+  "evaluation_split": "test",
+  "evaluation_start": "2018-01-10T00:00:00+00:00",
+  "evaluation_end": "2018-09-29T00:00:00+00:00",
+  "eligible_users": 34144,
+  "skipped_repeat_only_users": 6,
+  "users_without_positive_feedback": 12640,
+  "history_policy": "Frozen at training cutoff for all models",
+  "cold_user_definition": "User absent from train split",
+  "candidate_policy": "50 popularity + 50 embeddings; deduplicated",
+  "retrieval_execution": "FAISS candidates generated in a separate process",
+  "catalog_policy": "Training-observed items only",
+  "unavailable_targets": "Retained as misses",
+  "candidate_recall_macro": 0.08738128012451467,
+  "metrics": {
+    "overall": {
+      "popularity": {
+        "users": 34144,
+        "recall_at_50": 0.08520422607890392,
+        "ndcg_at_10": 0.011731605311497029
+      },
+      "retrieval": {
+        "users": 34144,
+        "recall_at_50": 0.08395266406703263,
+        "ndcg_at_10": 0.011748516781472804
+      },
+      "two_stage": {
+        "users": 34144,
+        "recall_at_50": 0.08572945257062524,
+        "ndcg_at_10": 0.017980234291587262
+      }
+    },
+    "warm_user": {
+      "popularity": {
+        "users": 2785,
+        "recall_at_50": 0.059928186714542184,
+        "ndcg_at_10": 0.007992974657626635
+      },
+      "retrieval": {
+        "users": 2785,
+        "recall_at_50": 0.04458408138839018,
+        "ndcg_at_10": 0.008200308672295563
+      },
+      "two_stage": {
+        "users": 2785,
+        "recall_at_50": 0.06636744464392579,
+        "ndcg_at_10": 0.013478623231077447
+      }
+    },
+    "cold_user": {
+      "popularity": {
+        "users": 31359,
+        "recall_at_50": 0.08744899694627045,
+        "ndcg_at_10": 0.01206363395944591
+      },
+      "retrieval": {
+        "users": 31359,
+        "recall_at_50": 0.08744899694627045,
+        "ndcg_at_10": 0.01206363395944591
+      },
+      "two_stage": {
+        "users": 31359,
+        "recall_at_50": 0.08744899694627045,
+        "ndcg_at_10": 0.01838002340487276
+      }
+    }
+  },
+  "test_evaluated": true
+}

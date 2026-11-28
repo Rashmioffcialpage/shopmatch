@@ -1,0 +1,28 @@
+{
+  "method": "TF-IDF + truncated SVD + L2 normalization",
+  "seed": 42,
+  "dimension": 64,
+  "vocabulary_size": 20000,
+  "fit_products": 10912,
+  "embedded_products": 12111,
+  "embedded_training_products": 10912,
+  "embedded_products_absent_from_training": 1199,
+  "excluded_empty_metadata": 0,
+  "excluded_zero_vectors": 0,
+  "features": [
+    "title",
+    "brand",
+    "category",
+    "description"
+  ],
+  "excluded_features": [
+    "sales rank",
+    "also-bought links",
+    "also-viewed links",
+    "ratings"
+  ],
+  "fit_policy": "Training-catalog metadata only",
+  "availability_limitation": "Metadata is a snapshot without reliable catalog availability timestamps. Embedding a product does not establish that it was available at a past cutoff.",
+  "validation_scored": false,
+  "test_scored": false
+}

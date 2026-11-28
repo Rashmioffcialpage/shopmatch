@@ -1,0 +1,16 @@
+{
+  "model": "LightGBM LambdaRank",
+  "candidate_users": 35203,
+  "informative_training_users": 4393,
+  "training_candidate_rows": 239182,
+  "training_positive_rows": 5412,
+  "users_with_no_retrieved_positives": 30810,
+  "users_with_only_positive_candidates": 0,
+  "training_group_policy": "Exclude groups without different relevance labels",
+  "evaluation_policy": "Evaluate all eligible users, including users with no retrieved positive candidates",
+  "trees_trained": 200,
+  "candidate_file_sha256": "fd002c3da164c35bcaf6e877bbe7a1bd21d753053163d77a646aa63f9f2c4e62",
+  "model_file_sha256": "ebbc3b946bda7938339400da3b013e5272700a1f04d10df72fc8c16a3188951a",
+  "validation_evaluated": false,
+  "test_evaluated": false
+}

@@ -1,0 +1,9 @@
+feature,gain,splits
+positive_users,168080.81645083427,1628
+history_items,8211.743390083313,468
+embedding_score,4802.99173527956,538
+has_user_embedding,1425.418951511383,86
+positive_history_items,318.71761441230774,29
+popularity_rank,308.56209897994995,48
+from_embeddings,52.33565902709961,3
+from_popularity,0.0,0

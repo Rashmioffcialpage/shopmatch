@@ -1,0 +1,37 @@
+{
+  "model": "BPR embeddings with popularity fallback",
+  "evaluation_split": "rerank",
+  "index": "FAISS IndexFlatIP: exact inner-product search",
+  "catalog_items": 10919,
+  "unavailable_targets": "Retained as misses",
+  "history": "Frozen at training cutoff",
+  "route_counts": {
+    "popularity_fallback": 31303,
+    "embedding_retrieval": 3900
+  },
+  "comparison": {
+    "overall": {
+      "users": 35203,
+      "baseline_recall_at_50": 0.11404510302828627,
+      "retrieval_recall_at_50": 0.11221873678673926,
+      "baseline_ndcg_at_10": 0.01261478647399195,
+      "retrieval_ndcg_at_10": 0.01295709860609854
+    },
+    "warm_user": {
+      "users": 4358,
+      "baseline_recall_at_50": 0.0689042046373391,
+      "retrieval_recall_at_50": 0.054151205371350236,
+      "baseline_ndcg_at_10": 0.007022346073329311,
+      "retrieval_ndcg_at_10": 0.00978747089814535
+    },
+    "cold_user": {
+      "users": 30845,
+      "baseline_recall_at_50": 0.12042292877598437,
+      "retrieval_recall_at_50": 0.12042292877598437,
+      "baseline_ndcg_at_10": 0.013404926051430358,
+      "retrieval_ndcg_at_10": 0.013404926051430358
+    }
+  },
+  "validation_evaluated": false,
+  "test_evaluated": false
+}

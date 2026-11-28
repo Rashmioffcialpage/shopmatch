@@ -1,0 +1,18 @@
+{
+  "split": "rerank",
+  "catalog": "Training-observed items only",
+  "users": 35203,
+  "candidate_rows": 2117015,
+  "positive_candidate_rows": 6045,
+  "mean_candidates_per_user": 60.13734624889924,
+  "candidate_recall_macro": 0.132698843120324,
+  "new_features": [
+    "content_score",
+    "has_content_score",
+    "from_content"
+  ],
+  "content_score_policy": "Cosine score for every representable candidate, not only candidates returned by content search",
+  "positive_target_injection": false,
+  "validation_scored": false,
+  "test_scored": false
+}

@@ -1,0 +1,10 @@
+{
+  "training_users": 294245,
+  "users_with_positive_feedback": 239978,
+  "users_with_no_positive_feedback": 54267,
+  "users_with_one_positive_item": 201365,
+  "users_with_two_or_more_positive_items": 38613,
+  "users_with_five_or_more_positive_items": 2202,
+  "unique_positive_user_item_pairs": 300542,
+  "items_with_positive_feedback": 10467
+}

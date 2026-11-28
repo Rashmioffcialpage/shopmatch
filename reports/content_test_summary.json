@@ -1,0 +1,77 @@
+{
+  "evaluation_split": "test",
+  "catalog_policy": "Training-observed items only",
+  "history_policy": "Frozen at training cutoff",
+  "comparison": {
+    "overall": {
+      "content_two_stage": {
+        "users": 34144,
+        "recall_at_50": 0.09020831241353149,
+        "ndcg_at_10": 0.020156687122641598
+      },
+      "popularity": {
+        "users": 34144,
+        "recall_at_50": 0.08520422607890392,
+        "ndcg_at_10": 0.011731605311497029
+      },
+      "retrieval": {
+        "users": 34144,
+        "recall_at_50": 0.08395266406703263,
+        "ndcg_at_10": 0.011748516781472804
+      },
+      "two_stage": {
+        "users": 34144,
+        "recall_at_50": 0.08572945257062524,
+        "ndcg_at_10": 0.017980234291587262
+      }
+    },
+    "warm_user": {
+      "content_two_stage": {
+        "users": 2785,
+        "recall_at_50": 0.12127810549713601,
+        "ndcg_at_10": 0.031155353192733676
+      },
+      "popularity": {
+        "users": 2785,
+        "recall_at_50": 0.059928186714542184,
+        "ndcg_at_10": 0.007992974657626635
+      },
+      "retrieval": {
+        "users": 2785,
+        "recall_at_50": 0.04458408138839018,
+        "ndcg_at_10": 0.008200308672295563
+      },
+      "two_stage": {
+        "users": 2785,
+        "recall_at_50": 0.06636744464392579,
+        "ndcg_at_10": 0.013478623231077447
+      }
+    },
+    "cold_user": {
+      "content_two_stage": {
+        "users": 31359,
+        "recall_at_50": 0.08744899694627045,
+        "ndcg_at_10": 0.01917989306016491
+      },
+      "popularity": {
+        "users": 31359,
+        "recall_at_50": 0.08744899694627045,
+        "ndcg_at_10": 0.01206363395944591
+      },
+      "retrieval": {
+        "users": 31359,
+        "recall_at_50": 0.08744899694627045,
+        "ndcg_at_10": 0.01206363395944591
+      },
+      "two_stage": {
+        "users": 31359,
+        "recall_at_50": 0.08744899694627045,
+        "ndcg_at_10": 0.01838002340487276
+      }
+    }
+  },
+  "content_candidate_recall_macro": 0.0939420089146249,
+  "comparison_note": "Final output budgets match: top 50 and top 10 metrics. Content uses a larger first-stage candidate pool.",
+  "cold_item_evaluation": false,
+  "test_evaluated": true
+}

@@ -1,0 +1,36 @@
+{
+  "retrieval": "FAISS exact cosine search",
+  "profile": "Normalized mean of distinct positively reviewed training-item content vectors",
+  "candidates_per_user": 50,
+  "history": "Training split only; previously reviewed items excluded",
+  "no_profile_policy": "No content candidates; popularity fallback remains available",
+  "expanded_snapshot_assumption": "All metadata products assumed available at the cutoff. This is an exploratory scenario, not verified launch-time cold-item evaluation.",
+  "scenarios": {
+    "training_catalog": {
+      "catalog_items": 10912,
+      "items_absent_from_training": 0,
+      "splits": {
+        "test": {
+          "users": 46790,
+          "users_with_content_candidates": 3093,
+          "users_without_content_profile": 43697,
+          "output": "test_content_training_catalog.json"
+        }
+      }
+    },
+    "expanded_snapshot": {
+      "catalog_items": 12111,
+      "items_absent_from_training": 1199,
+      "splits": {
+        "test": {
+          "users": 46790,
+          "users_with_content_candidates": 3093,
+          "users_without_content_profile": 43697,
+          "output": "test_content_expanded_snapshot.json"
+        }
+      }
+    }
+  },
+  "validation_scored": false,
+  "test_scored": false
+}

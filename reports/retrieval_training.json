@@ -1,0 +1,49 @@
+{
+  "model": "BPR matrix factorization",
+  "training_split": "train",
+  "training_end": "2017-01-05T00:00:00+00:00",
+  "seed": 42,
+  "device": "cpu",
+  "dimension": 64,
+  "epochs": 5,
+  "batch_size": 2048,
+  "learning_rate": 0.002,
+  "regularization": 0.0001,
+  "learned_users": 239978,
+  "catalog_items": 10919,
+  "positive_pairs_used": 300542,
+  "negative_sampling": "Uniform training-catalog items excluding all items reviewed by that user in training",
+  "negative_interpretation": "Unobserved items, not confirmed dislikes",
+  "similarity": "Unnormalized inner product",
+  "cold_user_policy": "Popularity fallback during serving",
+  "cold_item_support": "Not implemented in this model",
+  "training_log": [
+    {
+      "epoch": 1,
+      "ranking_loss": 0.6930228500909587,
+      "regularized_objective": 0.6930749582249214
+    },
+    {
+      "epoch": 2,
+      "ranking_loss": 0.6593621011993156,
+      "regularized_objective": 0.65946648852235
+    },
+    {
+      "epoch": 3,
+      "ranking_loss": 0.5494622063333265,
+      "regularized_objective": 0.5498109031235723
+    },
+    {
+      "epoch": 4,
+      "ranking_loss": 0.3764544802504586,
+      "regularized_objective": 0.3772874821308576
+    },
+    {
+      "epoch": 5,
+      "ranking_loss": 0.23416043828637054,
+      "regularized_objective": 0.23554805556639302
+    }
+  ],
+  "validation_evaluated": false,
+  "test_evaluated": false
+}

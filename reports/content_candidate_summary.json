@@ -1,0 +1,114 @@
+{
+  "evaluation_split": "validation",
+  "metric": "Candidate recall over the entire candidate pool",
+  "candidate_budget_note": "Existing pool has up to 100 items; content unions have up to 150. This is not a fixed-budget Recall@50 comparison.",
+  "expanded_catalog_note": "Exploratory snapshot-availability assumption; not verified product-launch evaluation",
+  "unavailable_targets": "Retained in denominators as misses",
+  "results": {
+    "overall": {
+      "existing_union": {
+        "users": 34478,
+        "mean_candidate_count": 53.83302395730611,
+        "candidate_recall_macro": 0.11442866258400801,
+        "additional_hits_vs_existing": 0,
+        "new_item_targets": 1864,
+        "retrieved_new_item_targets": 0
+      },
+      "plus_expanded_content": {
+        "users": 34478,
+        "mean_candidate_count": 58.22385289169905,
+        "candidate_recall_macro": 0.12543816760998733,
+        "additional_hits_vs_existing": 468,
+        "new_item_targets": 1864,
+        "retrieved_new_item_targets": 35
+      },
+      "plus_training_content": {
+        "users": 34478,
+        "mean_candidate_count": 58.21837113521666,
+        "candidate_recall_macro": 0.1251012377803375,
+        "additional_hits_vs_existing": 453,
+        "new_item_targets": 1864,
+        "retrieved_new_item_targets": 0
+      }
+    },
+    "warm_user": {
+      "existing_union": {
+        "users": 3454,
+        "mean_candidate_count": 88.26143601621308,
+        "candidate_recall_macro": 0.10327156919513607,
+        "additional_hits_vs_existing": 0,
+        "new_item_targets": 385,
+        "retrieved_new_item_targets": 0
+      },
+      "plus_expanded_content": {
+        "users": 3454,
+        "mean_candidate_count": 132.0909090909091,
+        "candidate_recall_macro": 0.21316899660848704,
+        "additional_hits_vs_existing": 468,
+        "new_item_targets": 385,
+        "retrieved_new_item_targets": 35
+      },
+      "plus_training_content": {
+        "users": 3454,
+        "mean_candidate_count": 132.03618992472497,
+        "candidate_recall_macro": 0.20980574627071444,
+        "additional_hits_vs_existing": 453,
+        "new_item_targets": 385,
+        "retrieved_new_item_targets": 0
+      }
+    },
+    "cold_user": {
+      "existing_union": {
+        "users": 31024,
+        "mean_candidate_count": 50.0,
+        "candidate_recall_macro": 0.1156708170632874,
+        "additional_hits_vs_existing": 0,
+        "new_item_targets": 1479,
+        "retrieved_new_item_targets": 0
+      },
+      "plus_expanded_content": {
+        "users": 31024,
+        "mean_candidate_count": 50.0,
+        "candidate_recall_macro": 0.1156708170632874,
+        "additional_hits_vs_existing": 0,
+        "new_item_targets": 1479,
+        "retrieved_new_item_targets": 0
+      },
+      "plus_training_content": {
+        "users": 31024,
+        "mean_candidate_count": 50.0,
+        "candidate_recall_macro": 0.1156708170632874,
+        "additional_hits_vs_existing": 0,
+        "new_item_targets": 1479,
+        "retrieved_new_item_targets": 0
+      }
+    },
+    "with_content_profile": {
+      "existing_union": {
+        "users": 3100,
+        "mean_candidate_count": 92.63064516129032,
+        "candidate_recall_macro": 0.10502150537634408,
+        "additional_hits_vs_existing": 0,
+        "new_item_targets": 361,
+        "retrieved_new_item_targets": 0
+      },
+      "plus_expanded_content": {
+        "users": 3100,
+        "mean_candidate_count": 141.46516129032258,
+        "candidate_recall_macro": 0.227468509984639,
+        "additional_hits_vs_existing": 468,
+        "new_item_targets": 361,
+        "retrieved_new_item_targets": 35
+      },
+      "plus_training_content": {
+        "users": 3100,
+        "mean_candidate_count": 141.4041935483871,
+        "candidate_recall_macro": 0.223721198156682,
+        "additional_hits_vs_existing": 453,
+        "new_item_targets": 361,
+        "retrieved_new_item_targets": 0
+      }
+    }
+  },
+  "test_evaluated": false
+}

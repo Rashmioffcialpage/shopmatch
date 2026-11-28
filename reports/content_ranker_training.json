@@ -1,0 +1,16 @@
+{
+  "model": "Content-aware LightGBM LambdaRank",
+  "candidate_users": 35203,
+  "informative_training_users": 4939,
+  "training_candidate_rows": 338637,
+  "training_positive_rows": 6045,
+  "users_with_no_retrieved_positives": 30264,
+  "users_with_only_positive_candidates": 0,
+  "trees_trained": 200,
+  "feature_count": 11,
+  "candidate_file_sha256": "6557524afd6f0325d816e79dcb1bebfdaa858a60d885695626c7b75fdc2146f3",
+  "model_file_sha256": "7b6be4f5ef1f3c4e2d12d7f002a1d16f73820599e8c234db2e814cc4350022c5",
+  "evaluation_policy": "Retain all eligible users, including retrieval misses",
+  "validation_evaluated": false,
+  "test_evaluated": false
+}

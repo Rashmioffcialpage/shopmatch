@@ -1,0 +1,19 @@
+{
+  "split": "rerank",
+  "users": 35203,
+  "candidate_rows": 1926700,
+  "candidates_per_source": 50,
+  "maximum_candidates_per_user": 100,
+  "mean_candidates_per_user": 54.731130869528165,
+  "relevant_targets": 41221,
+  "retrieved_targets": 5412,
+  "candidate_recall_macro": 0.11813540649697771,
+  "users_with_at_least_one_retrieved_target": 4393,
+  "features_use": "Training interactions and trained embeddings only",
+  "labels_use": "Positive novel-item feedback in rerank split",
+  "positive_target_injection": false,
+  "label_zero_meaning": "No observed positive target in this window; not a confirmed dislike",
+  "cold_item_support": false,
+  "validation_evaluated": false,
+  "test_evaluated": false
+}

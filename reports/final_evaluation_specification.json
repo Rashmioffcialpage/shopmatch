@@ -1,0 +1,34 @@
+{
+  "selected_model": "content_two_stage",
+  "selection_basis": "Highest observed overall validation NDCG@10",
+  "primary_metric": "Macro NDCG@10",
+  "secondary_metric": "Macro Recall@50",
+  "candidate_sources": {
+    "popularity": 50,
+    "interaction_embeddings": 50,
+    "content": 50
+  },
+  "maximum_candidate_union": 150,
+  "catalog": "Training-observed items only",
+  "history": "Frozen at training cutoff",
+  "exclude": "All items reviewed by the user during training",
+  "relevance": "Rating >= 4; unique novel user-item targets",
+  "missing_catalog_targets": "Retained as misses",
+  "cold_user_policy": "Popularity candidates with learned reranking",
+  "cold_item_support_in_final_evaluation": false,
+  "retrieval": "Exact FAISS search in a separate process",
+  "retraining_before_test": false,
+  "test_evaluated": false,
+  "artifact_sha256": {
+    "models/content_ranker.txt": "7b6be4f5ef1f3c4e2d12d7f002a1d16f73820599e8c234db2e814cc4350022c5",
+    "models/content_ranker_config.json": "dc5f9e23886ff27425b16ff48723d28c15f72764492b3bd85637c1d0a9307a28",
+    "models/retrieval_ids.json": "01fc473058599860e2fafd7f0faf98cf0639b25696e78028723e757c4c0ecbde",
+    "models/user_vectors.npy": "a226d804ada0eec224262371aeba0233c4b3adc818de0bf1813696e1278a873d",
+    "models/item_vectors.npy": "d449152447c440428cbae01d7becf70f8adb31429c627ef737b09fc88c2e71d1",
+    "models/content_ids.json": "43209821be63c3db49931d3ff32ae6e4718a93732ba2450905c9958c80e0917c",
+    "models/content_vectors.npy": "2a73662b425b578288e537365c39d101bfbf15e25eae120d59cd4cb754602c9b",
+    "models/content_encoder.joblib": "97216c6dd267d1af867da6a43c77e85b73f48e967ccbe828b858b43c0cd8f1bd",
+    "data/processed/popularity.parquet": "1fa17bc15a0a18d4b4766b61b2ad7e72d477af70c6b4bd66e71b1ba0b45e19ef",
+    "data/processed/train.parquet": "856501b4f92d3c01be64a512ea5e9ed1e0966da399cf0810c6e71c7b26a2c781"
+  }
+}
