@@ -1,6 +1,7 @@
 from pathlib import Path
 import json
 import sys
+import gc
 
 import faiss
 import numpy as np
@@ -19,7 +20,10 @@ def load_json(name):
 def main():
     faiss.omp_set_num_threads(1)
 
-    train = pd.read_parquet(DATA / "train.parquet")
+    train = pd.read_parquet(
+        DATA / "train.parquet",
+        columns=["user_id", "item_id", "positive"],
+    )
     train["user_id"] = train["user_id"].astype(str)
     train["item_id"] = train["item_id"].astype(str)
 
@@ -35,7 +39,9 @@ def main():
         item: i for i, item in enumerate(content_ids)
     }
 
-    user_vectors = np.load(MODELS / "user_vectors.npy")
+    user_vectors = np.load(
+        MODELS / "user_vectors.npy", mmap_mode="r"
+    )
     item_vectors = np.ascontiguousarray(
         np.load(MODELS / "item_vectors.npy"), dtype=np.float32
     )
@@ -61,11 +67,11 @@ def main():
     content_index.add(content_matrix)
 
     histories = {
-        str(user): set(group["item_id"])
+        str(user): tuple(sorted(set(group["item_id"])))
         for user, group in train.groupby("user_id", sort=False)
     }
     positives = {
-        str(user): set(group["item_id"])
+        str(user): tuple(sorted(set(group["item_id"])))
         for user, group in train.loc[train["positive"]].groupby(
             "user_id", sort=False
         )
@@ -85,7 +91,10 @@ def main():
         item: i for i, item in enumerate(popular_items, start=1)
     }
 
-    products = pd.read_parquet(DATA / "products.parquet")
+    products = pd.read_parquet(
+        DATA / "products.parquet",
+        columns=["item_id", "title"],
+    )
     titles = dict(zip(products["item_id"], products["title"]))
 
     def search(index, query, search_ids, seen):
@@ -105,8 +114,8 @@ def main():
         ][:50]
 
     def retrieve(user_id):
-        seen = histories.get(user_id, set())
-        positive_history = positives.get(user_id, set())
+        seen = set(histories.get(user_id, ()))
+        positive_history = positives.get(user_id, ())
         learned_user = user_id in user_lookup
 
         pop_candidates = []
@@ -207,6 +216,18 @@ def main():
             "has_content_profile": profile is not None,
             "candidates": rows,
         }
+
+    # Release initialization tables before accepting requests.
+    del train, products, popularity, ids, content_matrix
+    gc.collect()
+
+    # Return unused allocator pages on Linux when supported.
+    if sys.platform.startswith("linux"):
+        import ctypes
+        libc = ctypes.CDLL(None)
+        trim = getattr(libc, "malloc_trim", None)
+        if trim is not None:
+            trim(0)
 
     print(json.dumps({"ready": True}), flush=True)
 
