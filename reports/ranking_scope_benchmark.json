@@ -1,0 +1,33 @@
+{
+  "benchmark": "Candidate reranking versus full unseen catalog",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "python": "3.14.6",
+  "catalog_items": 10919,
+  "sample": "First 20 sorted learned user IDs; warm users only",
+  "repetitions_per_user": 3,
+  "top_k": 10,
+  "concurrency": 1,
+  "ranker_threads": 1,
+  "includes": "Retrieval worker round trip, feature construction, prediction, and top-10 sorting",
+  "excludes": "HTTP, model loading, and startup",
+  "comparison_policy": "Both paths use identical model features and pay the same measured retrieval cost for source indicators",
+  "limitation": "Full-catalog scoring includes items outside the ranker's candidate-training distribution. Overlap is not relevance quality. This is a current-catalog workload benchmark.",
+  "results": {
+    "candidate": {
+      "measurements": 60,
+      "mean_rows_scored": 140.65,
+      "median_combined_ms": 2.8999374990235083,
+      "p95_combined_ms": 3.406488456676015,
+      "median_ranking_path_ms": 1.2129584938520566
+    },
+    "full": {
+      "measurements": 60,
+      "mean_rows_scored": 10917.85,
+      "median_combined_ms": 83.3722300012596,
+      "p95_combined_ms": 110.69335895008406,
+      "median_ranking_path_ms": 81.58604200434638
+    }
+  },
+  "median_combined_speedup": 28.749664442538297,
+  "mean_top10_overlap_fraction": 0.89
+}

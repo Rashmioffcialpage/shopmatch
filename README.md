@@ -464,7 +464,30 @@ Results are saved to:
 Raw data, prepared datasets, trained artifacts, and individual-user evaluation CSVs are excluded from Git.
 
 A fresh clone requires data preparation and model generation before serving.
+## Candidate versus full-catalog scoring
 
+A local benchmark compared candidate reranking with scoring every
+unseen training-catalog item using the same LightGBM model.
+
+| Path | Mean items scored | Median | P95 |
+|---|---:|---:|---:|
+| Candidate reranking | 140.65 | 2.90 ms | 3.41 ms |
+| Full unseen catalog | 10,917.85 | 83.37 ms | 110.69 ms |
+
+Candidate reranking achieved a 28.75× median speedup across 60 measured
+runs covering 20 warm users, with concurrency 1.
+
+Both paths include retrieval, feature construction, prediction, and
+top-10 sorting. Both pay the same retrieval cost because the ranker
+uses retrieval-source indicators. HTTP and startup are excluded.
+
+Mean top-10 overlap was 89%. This measures agreement, not relevance
+quality. Full-catalog scoring also includes items outside the ranker's
+candidate-training distribution.
+
+Results apply to this implementation and its 10,919-item catalog.
+They do not establish million-item performance or an advantage over
+an optimized full-catalog implementation.
 ## Limitations and future work
 
 - Evaluation covers one product category with sparse user histories.
@@ -481,7 +504,11 @@ A fresh clone requires data preparation and model generation before serving.
 - Reproducibility was verified on the same Mac; cross-platform
   reproducibility remains unverified.
 - Public deployment, concurrent load testing, and online experiments remain future work.
+### Checks requiring local artifacts
 
+```bash
+python check_candidates.py
+python check_feature_consistency.py
 ## Author
 
 **Rashmi Thimmaraju**
