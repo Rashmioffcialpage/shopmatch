@@ -273,7 +273,13 @@ Generated artifacts are stored in:
 - `models/`: learned vectors, mappings, encoders, indexes, and rankers.
 - `reports/`: evaluation summaries and diagnostics.
 
-A complete training rebuild from a clean environment has not yet been verified.
+The offline pipeline was rebuilt in a separate clone using a fresh
+virtual environment on macOS Apple Silicon with Python 3.14.
+Data-preparation and validation reports matched the original.
+Seven selected model artifacts matched byte-for-byte, and both
+final test reports matched exactly. Model artifacts remained
+unchanged during test evaluation. Cross-platform reproducibility
+has not yet been verified.
 
 ### Repeat the final evaluation
 
@@ -472,7 +478,8 @@ A fresh clone requires data preparation and model generation before serving.
 - Content retrieval uses a larger candidate pool than the original two-stage model.
 - Exact vector search is used; approximate retrieval remains unbenchmarked.
 - API requests are serialized through one retrieval worker.
-- Full training reproducibility from a clean environment remains unverified.
+- Reproducibility was verified on the same Mac; cross-platform
+  reproducibility remains unverified.
 - Public deployment, concurrent load testing, and online experiments remain future work.
 
 ## Author
