@@ -301,7 +301,20 @@ python benchmark_api.py
 - `requirements-api.txt`: serving dependency versions.
 
 Raw data, prepared datasets, trained artifacts, and individual-user evaluation CSVs are not included in Git.
+## Interactive demo
 
+Explore recommendations for new visitors and existing dataset users.
+
+![ShopMatch recommendation demo](screenshots/shopmatch-demo.png)
+
+Start the Docker API using the instructions above. In a separate terminal:
+
+```bash
+source .venv/bin/activate
+python -m streamlit run demo.py
+```
+
+Open http://localhost:8501. Both the API and Streamlit must remain running.
 ## Limitations
 
 - One product category with sparse user histories.
