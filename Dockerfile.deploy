@@ -1,0 +1,43 @@
+FROM python:3.14-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    OMP_NUM_THREADS=1 \
+    OPENBLAS_NUM_THREADS=1 \
+    MALLOC_ARENA_MAX=2 \
+    PORT=8000
+
+WORKDIR /app
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+       libgomp1 curl ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY requirements-api.txt .
+
+RUN python -m pip install --no-cache-dir -r requirements-api.txt \
+    && python -m pip check
+
+RUN curl --fail --location --retry 3 \
+      --connect-timeout 20 --max-time 300 \
+      "https://github.com/Rashmioffcialpage/shopmatch/releases/download/serving-v1/shopmatch-serving-v1.tar.gz" \
+      --output /tmp/serving.tar.gz \
+    && echo "32c8708d268e854be4f27e38829fe1b9c4809ed851a60933f5c26cc3e198d42f  /tmp/serving.tar.gz" \
+       | sha256sum --check - \
+    && tar --extract --gzip \
+       --file=/tmp/serving.tar.gz \
+       --directory=/app \
+       --no-same-owner \
+    && rm /tmp/serving.tar.gz
+
+COPY api.py retrieval_worker.py ./
+
+RUN useradd --uid 10001 --create-home appuser \
+    && chmod -R a+rX /app
+
+USER appuser
+
+EXPOSE 8000
+
+CMD ["python", "-c", "import os; os.execvp('python', ['python', '-m', 'uvicorn', 'api:app', '--host', '0.0.0.0', '--port', os.environ.get('PORT', '8000')])"]
