@@ -509,6 +509,12 @@ an optimized full-catalog implementation.
 ```bash
 python check_candidates.py
 python check_feature_consistency.py
-## Author
+[Live demo](https://shopmatch-62ixsmmmcq46ng8yzxxfei.streamlit.app/) · [API documentation](https://shopmatch-api.onrender.com/docs)
+
+The interactive demo supports new visitors and existing dataset users.
+The Streamlit frontend calls a Dockerized FastAPI service hosted on Render.
+
+The free backend may take several minutes to wake after inactivity.
+If the first request times out, wait briefly and try again.
 
 **Rashmi Thimmaraju**
