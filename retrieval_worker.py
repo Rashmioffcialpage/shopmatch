@@ -18,6 +18,7 @@ def load_json(name):
 
 
 def main():
+    print("Worker: loading training data", file=sys.stderr, flush=True)
     faiss.omp_set_num_threads(1)
 
     train = pd.read_parquet(
@@ -27,6 +28,7 @@ def main():
     train["user_id"] = train["user_id"].astype(str)
     train["item_id"] = train["item_id"].astype(str)
 
+    print("Worker: loading embeddings and indexes", file=sys.stderr, flush=True)
     ids = load_json("retrieval_ids.json")
     content_ids = load_json("content_ids.json")["item_ids"]
 
@@ -66,10 +68,12 @@ def main():
     content_index = faiss.IndexFlatIP(content_matrix.shape[1])
     content_index.add(content_matrix)
 
+    print("Worker: building user histories", file=sys.stderr, flush=True)
     histories = {
         str(user): tuple(sorted(set(group["item_id"])))
         for user, group in train.groupby("user_id", sort=False)
     }
+    print("Worker: building positive histories", file=sys.stderr, flush=True)
     positives = {
         str(user): tuple(sorted(set(group["item_id"])))
         for user, group in train.loc[train["positive"]].groupby(
@@ -77,6 +81,7 @@ def main():
         )
     }
 
+    print("Worker: loading popularity and titles", file=sys.stderr, flush=True)
     popularity = pd.read_parquet(DATA / "popularity.parquet")
     popularity = popularity.sort_values(
         ["positive_users", "item_id"],
@@ -229,6 +234,7 @@ def main():
         if trim is not None:
             trim(0)
 
+    print("Worker: ready", file=sys.stderr, flush=True)
     print(json.dumps({"ready": True}), flush=True)
 
     for line in sys.stdin:

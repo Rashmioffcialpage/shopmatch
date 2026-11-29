@@ -85,7 +85,7 @@ async def lifespan(app: FastAPI):
 
         line = await asyncio.wait_for(
             stdout.readline(),
-            timeout=120,
+            timeout=600,
         )
 
         if not line:
