@@ -518,3 +518,17 @@ The free backend may take several minutes to wake after inactivity.
 If the first request times out, wait briefly and try again.
 
 **Rashmi Thimmaraju**
+
+## Redesigned demo screenshots
+
+### Discovery interface
+
+![Discovery interface](screenshots/shopmatch-discovery.png)
+
+### Recommendation results
+
+![Recommendation results](screenshots/shopmatch-results.png)
+
+### How ShopMatch works
+
+![How ShopMatch works](screenshots/shopmatch-how-it-works.png)
